@@ -43,7 +43,7 @@ export const experience: ExperienceEntry[] = [
     highlights: [
       'Collaborated with CXOs on Dairy Commerce 2.0, integrating state-of-the-art food and dairy e-commerce technology.',
       'Developed a RAG-based chatbot for product and order inquiries using embeddings and vector search.',
-      'Owned full project lifecycle delivery and led self-managed DevOps.',
+      'Owned full project lifecycle delivery and drove self-managed DevOps practices.',
       'Led the MESKY e-commerce platform rebuild on React.js.',
     ],
     tags: ['Python', 'Django', 'React.js', 'Elasticsearch', 'AWS'],
@@ -56,7 +56,7 @@ export const experience: ExperienceEntry[] = [
     highlights: [
       'Managed milestone planning, execution, and release of engineering initiatives; established KPIs and scaled agile practices.',
       'Built SANDESH, a vendor communication system on a service-oriented microservices architecture.',
-      'Led web application development with Python/Django and data modelling on MySQL, Redis, and NoSQL with full CI/CD.',
+      'Led web application development on Python/Django and data modelling across MySQL, Redis, and NoSQL, backed by full CI/CD integration.',
       'Developed a TensorFlow recommendation prototype learning user and hotel embeddings from booking interactions.',
     ],
     tags: ['Python', 'Django', 'TensorFlow', 'MySQL', 'Redis'],

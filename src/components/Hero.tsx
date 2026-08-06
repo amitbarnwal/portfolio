@@ -3,9 +3,9 @@ import { ArrowDown, Mail } from 'lucide-react';
 import Reveal from './Reveal';
 
 const stats: [string, string][] = [
-  ['14+', 'Years Experience'],
+  ['14+', 'Years of Experience'],
   ['20+', 'Projects Delivered'],
-  ['15+', 'Engineers Led'],
+  ['15+', 'Engineers Managed'],
 ];
 
 export default function Hero() {
