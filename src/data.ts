@@ -5,11 +5,20 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   { title: 'Languages', skills: ['Python', 'JavaScript', 'Java (Spring Boot)', 'Golang', 'PHP', 'SQL'] },
-  { title: 'AI / ML', skills: ['Agentic AI', 'LLMs', 'NLP', 'RAG', 'LangChain', 'Pandas', 'PySpark', 'Airflow', 'TensorFlow'] },
+  {
+    title: 'AI / ML',
+    skills: ['Agentic AI', 'MCP Server Development', 'LLMs', 'NLP', 'RAG', 'LangChain', 'Computer Vision (YOLOv8)', 'MLflow', 'Pandas', 'PySpark', 'Airflow', 'TensorFlow', 'Azure MLOps'],
+  },
   { title: 'Frameworks', skills: ['Django', 'Flask', 'FastAPI', 'React.js'] },
-  { title: 'Cloud & DevOps', skills: ['AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes', 'CI/CD', 'Jenkins', 'GitHub Actions'] },
-  { title: 'Databases', skills: ['MySQL', 'PostgreSQL', 'Redis', 'NoSQL', 'Elasticsearch'] },
-  { title: 'Tools & Architecture', skills: ['Git', 'Jira', 'Celery', 'RESTful APIs', 'GraphQL', 'Microservices'] },
+  {
+    title: 'Cloud & DevOps',
+    skills: ['AWS (Lambda, ECS, S3, AppSync)', 'GCP (Cloud Run, BigQuery)', 'Azure', 'Kafka', 'Docker', 'Kubernetes', 'CI/CD', 'Jenkins', 'GitHub Actions', 'Azure DevOps'],
+  },
+  { title: 'Databases', skills: ['MySQL', 'PostgreSQL', 'SQL Server', 'Redis', 'NoSQL', 'Elasticsearch', 'Snowflake', 'Azure Databricks'] },
+  {
+    title: 'Tools & Architecture',
+    skills: ['Git', 'Jira', 'Celery', 'RESTful APIs', 'GraphQL', 'Microservices', 'OAuth 2.0 / OIDC', 'API Security', 'Dataiku DSS'],
+  },
 ];
 
 export interface ExperienceEntry {
@@ -23,28 +32,56 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    role: 'Subject Matter Expert 4',
-    company: 'Globant LLC (Suntory Global Spirits)',
+    role: 'MLOps Engineer',
+    company: 'Logic20/20, Inc. · Self-employed (client: Berkshire Hathaway Energy)',
+    period: 'Sep 2026 — Nov 2026',
+    location: 'Seattle, WA, United States · Remote',
+    highlights: [
+      'Designed and implemented an end-to-end computer vision MLOps pipeline on Azure Databricks for drone-based electrical infrastructure inspection imagery.',
+      'Built YOLOv8 / LibreYOLO object detection training and inference pipelines detecting utility assets (poles, crossarms, insulators, transformers, splice connectors) from aerial imagery.',
+      'Architected a model promotion workflow using MLflow Model Registry on Unity Catalog, with automated QA-vs-Prod model comparison and ADO manual approval gates before production deployment.',
+      'Set up a CVAT annotation platform proof-of-concept on Azure for labeling drone inspection images, evaluating image ingestion from the Scopito drone imagery platform.',
+      'Configured Azure Databricks Asset Bundles (DAB) with dev/QA/prod targets, managed identity authentication, and self-hosted ADO agent pools.',
+      'Implemented an image quality pre-screening pipeline (blur, brightness, contrast, aspect ratio, duplicate detection) to filter training data upstream of model training.',
+    ],
+    tags: ['Computer Vision', 'YOLOv8', 'MLflow', 'Azure Databricks', 'Azure DevOps'],
+  },
+  {
+    role: 'Sr. Staff Full Stack Engineer',
+    company: 'Pfizer · Self-employed',
+    period: 'Jul 2026 — Sep 2026',
+    location: 'New Delhi, India · Remote',
+    highlights: [
+      'Led the design and migration of database schemas for PromoMix360, enhancing promotional ROI analysis.',
+      'Developed and maintained cross-platform data pipelines integrating Snowflake, SQL Server, and Python services, with React.js-based frontend components to support data-driven applications.',
+      'Built Dataiku DSS scenarios and recipes to automate the end-to-end model refresh pipeline for efficient reporting.',
+    ],
+    tags: ['Snowflake', 'SQL Server', 'Python', 'React.js', 'Dataiku'],
+  },
+  {
+    role: 'Associate Director (SME4)',
+    company: 'Globant LLC (Suntory Global Spirits · bp)',
     period: 'Apr 2025 — July 2026',
     location: 'New Delhi, India',
     highlights: [
-      'Built an LLM-based Intake Idea Agent automating requirement understanding and workflow initiation, cutting manual triage time.',
-      'Created OpenAI MCP tools integrated with Power BI for natural language-driven data insights.',
-      'Designed scalable AI/ML APIs and microservices deployed via Azure Functions, AWS Lambda, Docker, and Kubernetes.',
-      'Implemented NLP solutions — chatbots, summarization, content generation — across business units.',
+      'Suntory: Architected an LLM-powered AI Use Case Intake & Validation Agent (Python, Azure OpenAI, LangChain, MCP) automating requirement understanding, completeness validation, and workflow initiation.',
+      'Suntory: Designed OpenAI MCP tools integrated with Power BI for natural language-driven data insights for non-technical stakeholders.',
+      'Architected cloud-native AI services (FastAPI/Flask/Django) deployed on Azure and AWS with Docker, Kubernetes, Azure Functions, and AWS Lambda, backed by CI/CD, monitoring, and cost optimization.',
+      'bp: Built and maintained AWS Lambda APIs on AppSync GraphQL for biofuel mass-balance (reserve, assign, dashboard counts, product baseline emissions); raised pytest coverage (Dashboard API ~92%).',
+      'bp: Debugged production 500s via CloudWatch and targeted SQL, configured shared Lambda layers (Pydantic v2), and delivered EU/Spain fixes (GHG baseline, export date formats, COPRO rules).',
     ],
-    tags: ['Agentic AI', 'LLMs', 'MCP', 'Azure', 'AWS', 'Kubernetes'],
+    tags: ['Agentic AI', 'LLMs', 'MCP', 'Azure OpenAI', 'AWS Lambda', 'GraphQL'],
   },
   {
-    role: 'Tech Lead',
+    role: 'VP of Technology',
     company: 'MESKY',
     period: 'Jan 2023 — Jan 2025',
     location: 'Gurugram, India',
     highlights: [
       'Collaborated with CXOs on Dairy Commerce 2.0, integrating state-of-the-art food and dairy e-commerce technology.',
       'Developed a RAG-based chatbot for product and order inquiries using embeddings and vector search.',
-      'Owned full project lifecycle delivery and drove self-managed DevOps practices.',
-      'Led the MESKY e-commerce platform rebuild on React.js.',
+      'Oversaw full project lifecycle delivery, conducted code reviews, and led self-managed DevOps on Python, Django, Flask, EC2, and Elasticsearch.',
+      'Led and mentored the development team; led the MESKY e-commerce platform build on React.js.',
     ],
     tags: ['Python', 'Django', 'React.js', 'Elasticsearch', 'AWS'],
   },
@@ -201,10 +238,22 @@ export const projects: Project[] = [
     },
   },
   {
-    title: 'LLM Intake Idea Agent',
+    title: 'AI Use Case Intake & Validation Agent',
     description:
-      'An LLM-based agent at Globant that automates requirement understanding and workflow initiation, paired with OpenAI MCP tools integrated into Power BI for natural language data insights.',
+      'An LLM-powered agent at Globant (Python, Azure OpenAI, LangChain, MCP) that automates requirement understanding, completeness validation, and workflow initiation, significantly reducing manual triage effort.',
     tags: ['LLMs', 'MCP', 'Power BI', 'Agentic AI'],
+  },
+  {
+    title: 'Drone Inspection Computer Vision MLOps',
+    description:
+      'An end-to-end Azure Databricks pipeline for Berkshire Hathaway Energy that trains and serves YOLOv8 / LibreYOLO models to detect utility assets in drone imagery, with image quality pre-screening and MLflow-based QA-to-Prod promotion behind approval gates.',
+    tags: ['YOLOv8', 'Azure Databricks', 'MLflow', 'Computer Vision'],
+  },
+  {
+    title: 'Biofuel Mass-Balance APIs',
+    description:
+      'AWS Lambda APIs on AppSync GraphQL for bp biofuel mass-balance — reserve, assign, dashboard counts, and product baseline emissions — with ~92% pytest coverage on the Dashboard API.',
+    tags: ['AWS Lambda', 'AppSync', 'GraphQL', 'pytest'],
   },
   {
     title: 'RAG-Based Support Chatbot',

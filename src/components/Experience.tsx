@@ -9,7 +9,7 @@ export default function Experience() {
       <div className="max-w-4xl mx-auto">
         <Reveal>
           <h2 className="text-3xl font-semibold text-zinc-50 mb-2">Experience</h2>
-          <p className="text-zinc-500 mb-16">14+ years across AI/ML, backend, and e-commerce platforms.</p>
+          <p className="text-zinc-500 mb-16">15+ years across AI/ML, backend, and e-commerce platforms.</p>
         </Reveal>
         <div className="relative pl-8 border-l border-white/10 space-y-14">
           {experience.map((entry, i) => (

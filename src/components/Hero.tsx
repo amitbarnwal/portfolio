@@ -3,7 +3,7 @@ import { ArrowDown, Mail } from 'lucide-react';
 import Reveal from './Reveal';
 
 const stats: [string, string][] = [
-  ['14+', 'Years of Experience'],
+  ['15+', 'Years of Experience'],
   ['20+', 'Projects Delivered'],
   ['15+', 'Engineers Managed'],
 ];
@@ -22,7 +22,7 @@ export default function Hero() {
         <div className="lg:col-span-3">
           <Reveal>
             <span className="inline-flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-3 py-1 mb-6">
-              SME 4 — AI/ML & Backend Engineering
+              Staff Software Engineer / Architect — AI/ML & Full Stack
             </span>
           </Reveal>
           <Reveal delay={80}>
@@ -32,7 +32,7 @@ export default function Hero() {
           </Reveal>
           <Reveal delay={160}>
             <p className="text-lg text-zinc-400 leading-relaxed max-w-xl mb-10">
-              Technology leader with 14+ years building scalable backend systems and AI/ML pipelines. I
+              Technology leader with 15+ years building scalable backend systems and AI/ML pipelines. I
               specialize in <span className="text-zinc-200">Agentic AI</span>,{' '}
               <span className="text-zinc-200">LLMs</span>, <span className="text-zinc-200">RAG</span>, and{' '}
               <span className="text-zinc-200">LangChain</span> — architecting enterprise solutions and leading
@@ -72,7 +72,7 @@ export default function Hero() {
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-500/30 to-sky-400/20 blur-2xl" />
             <div className="relative w-full h-full rounded-full border border-white/10 overflow-hidden">
               <img
-                src="https://storage.googleapis.com/bikemela/uploads/profile_images/amit_pic.jpg?auto=format&fit=crop&q=80&w=800"
+                src="/profile.jpg"
                 alt="Amit Barnwal"
                 className="w-full h-full object-cover"
               />

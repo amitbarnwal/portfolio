@@ -11,8 +11,8 @@ export default function About() {
           <h2 className="text-3xl font-semibold text-zinc-50 mb-6">About</h2>
           <div className="space-y-5 text-zinc-400 leading-relaxed">
             <p>
-              I'm a technology leader with 14+ years of experience building scalable backend systems and AI/ML
-              pipelines. I've worked across Globant (Suntory Global Spirits), MESKY, MakeMyTrip, and Goibibo —
+              I'm a technology leader with 15+ years of experience building scalable backend systems and AI/ML
+              pipelines. I've worked across Logic20/20 (Berkshire Hathaway Energy), Pfizer, Globant (Suntory Global Spirits, bp), MESKY, MakeMyTrip, and Goibibo —
               architecting enterprise solutions and leading cross-functional engineering teams.
             </p>
             <p>
