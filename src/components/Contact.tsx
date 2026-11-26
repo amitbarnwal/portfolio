@@ -15,14 +15,14 @@ export default function Contact() {
             Let's build something <em className="italic text-[#D9A7C2]">worth shipping.</em>
           </h2>
           <p className="mt-8 text-paper/65 max-w-xl leading-relaxed text-lg">
-            Open to staff / architect roles and consulting in AI/ML implementation, cloud architecture, and
-            full-stack development.
+            Have an AI/ML initiative, a cloud architecture challenge, or a platform that needs to scale? I help
+            teams take LLM, RAG, and MLOps ideas from prototype to production.
           </p>
         </Reveal>
 
         <Reveal delay={120}>
           <a
-            href="mailto:amit.barnwal09@gmail.com"
+            href="mailto:amit.barnwal09@gmail.com?subject=Hello%20Amit"
             className="mt-12 group inline-flex items-center gap-3 bg-paper text-ink rounded-full pl-6 pr-2 py-2 hover:bg-[#D9A7C2] transition-colors"
           >
             <Mail className="w-4 h-4" />
@@ -40,7 +40,7 @@ export default function Contact() {
               <MapPin className="w-4 h-4" /> New Delhi, India
             </span>
             <a
-              href="https://www.linkedin.com/in/amitbarnwal"
+              href="https://www.linkedin.com/in/amitbarnwal/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-paper transition-colors"

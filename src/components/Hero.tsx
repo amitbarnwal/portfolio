@@ -16,15 +16,6 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-end">
         <div className="lg:col-span-7">
           <Reveal>
-            <div className="flex items-center gap-3 mb-10">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-plum/50 animate-ping" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-plum" />
-              </span>
-              <span className="eyebrow">Open to staff &amp; architect roles · New Delhi / Remote</span>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
             <h1 className="font-serif serif-tight font-light tracking-tight text-ink text-[3.25rem] leading-[0.98] sm:text-7xl lg:text-[5.5rem]">
               I build AI systems
               <br />
