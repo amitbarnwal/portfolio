@@ -241,8 +241,8 @@ export const projects: Project[] = [
   {
     title: 'Amys App — Grocery Delivery',
     description:
-      'A grocery delivery app I designed, built, and published end-to-end using AI-assisted development: product catalog with smart search and categories, wishlist, secure multi-option payments, real-time order tracking, and offers — taken from idea to a live Play Store release.',
-    tags: ['AI-Assisted Development', 'Android', 'E-commerce', 'Payments', 'Order Tracking'],
+      'A grocery delivery platform I designed, built, and published end-to-end using AI-assisted development — a Flutter mobile app on a FastAPI + PostgreSQL backend hosted on AWS with Route 53 DNS. Covers catalog search, wishlist, secure payments, real-time order tracking, and offers, taken from idea to a live Play Store release.',
+    tags: ['Flutter', 'FastAPI', 'PostgreSQL', 'AWS', 'Route 53', 'AI-Assisted Development'],
     link: { label: 'View on Google Play', url: 'https://play.google.com/store/apps/details?id=com.amysapp.customer' },
   },
   {
