@@ -67,6 +67,17 @@ export default function Projects() {
                   >
                     {project.description}
                   </p>
+                  {project.link && (
+                    <a
+                      href={project.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="mt-6 self-start inline-flex items-center gap-2 bg-ink text-paper text-sm rounded-full px-5 py-2.5 hover:bg-plum transition-colors"
+                    >
+                      {project.link.label} <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
                   <div className="mt-auto pt-8 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span

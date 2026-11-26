@@ -140,6 +140,7 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
+  link?: { label: string; url: string };
   detail?: ProjectDetail;
 }
 
@@ -236,6 +237,13 @@ export const projects: Project[] = [
         'AI Workflow Orchestration',
       ],
     },
+  },
+  {
+    title: 'Amys App — Grocery Delivery',
+    description:
+      'A grocery delivery app I designed, built, and published end-to-end using AI-assisted development: product catalog with smart search and categories, wishlist, secure multi-option payments, real-time order tracking, and offers — taken from idea to a live Play Store release.',
+    tags: ['AI-Assisted Development', 'Android', 'E-commerce', 'Payments', 'Order Tracking'],
+    link: { label: 'View on Google Play', url: 'https://play.google.com/store/apps/details?id=com.amysapp.customer' },
   },
   {
     title: 'AI Use Case Intake & Validation Agent',
