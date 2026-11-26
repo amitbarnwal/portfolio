@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import type { Project } from '../data';
 
@@ -7,10 +7,10 @@ interface ProjectDetailModalProps {
   onClose: () => void;
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="mb-8 last:mb-0">
-      <h3 className="text-sm font-medium text-indigo-400 uppercase tracking-wide mb-3">{title}</h3>
+    <div className="py-7 border-t border-line first:border-t-0 first:pt-0">
+      <h3 className="eyebrow !text-plum mb-4">{title}</h3>
       {children}
     </div>
   );
@@ -20,8 +20,8 @@ function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2">
       {items.map((item) => (
-        <li key={item} className="text-sm text-zinc-400 leading-relaxed flex gap-2">
-          <span className="mt-1.5 block w-1 h-1 rounded-full bg-indigo-500 shrink-0" />
+        <li key={item} className="text-[15px] text-ink-soft leading-relaxed flex gap-3">
+          <span className="mt-[0.7em] h-px w-3 shrink-0 bg-plum/60" />
           {item}
         </li>
       ))}
@@ -31,11 +31,11 @@ function BulletList({ items }: { items: string[] }) {
 
 function Pipeline({ steps }: { steps: string[] }) {
   return (
-    <div className="relative pl-6 border-l border-white/10 space-y-3">
+    <div className="relative pl-6 border-l border-line space-y-3">
       {steps.map((step) => (
         <div key={step} className="relative">
-          <span className="absolute -left-[27px] top-1 w-2.5 h-2.5 rounded-full bg-indigo-500 ring-4 ring-[#111218]" />
-          <span className="text-sm text-zinc-300">{step}</span>
+          <span className="absolute -left-[27px] top-1 w-2.5 h-2.5 rounded-full bg-plum ring-4 ring-surface" />
+          <span className="text-[15px] text-ink">{step}</span>
         </div>
       ))}
     </div>
@@ -46,7 +46,7 @@ function TagGroup({ items }: { items: string[] }) {
   return (
     <div className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <span key={item} className="text-sm text-zinc-300 bg-white/5 border border-white/5 rounded-lg px-3 py-1.5">
+        <span key={item} className="text-sm text-ink-soft bg-paper border border-line rounded-full px-3 py-1">
           {item}
         </span>
       ))}
@@ -74,41 +74,41 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-black/80 backdrop-blur-sm px-4 py-10"
+      className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-ink/50 backdrop-blur-sm px-4 py-10"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl bg-[#111218] border border-white/10 rounded-2xl p-8 sm:p-10"
+        className="relative w-full max-w-3xl bg-surface border border-line rounded-3xl p-8 sm:p-12 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
           aria-label="Close project details"
-          className="absolute top-6 right-6 text-zinc-500 hover:text-zinc-200 transition-colors"
+          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink-soft hover:bg-ink hover:text-paper transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <h2 className="text-2xl sm:text-3xl font-semibold text-zinc-50 mb-2 pr-10">{project.title}</h2>
-        <div className="flex flex-wrap gap-2 mb-10">
+        <h2 className="font-serif font-light tracking-tight text-3xl sm:text-4xl text-ink mb-4 pr-12">{project.title}</h2>
+        <div className="flex flex-wrap gap-2 mb-10 pb-2">
           {project.tags.map((tag) => (
-            <span key={tag} className="text-xs text-zinc-400 bg-white/5 rounded-full px-2.5 py-1">
+            <span key={tag} className="chip">
               {tag}
             </span>
           ))}
         </div>
 
         <Section title="Overview">
-          <p className="text-sm text-zinc-400 leading-relaxed">{detail.overview}</p>
+          <p className="text-[15px] text-ink-soft leading-relaxed">{detail.overview}</p>
         </Section>
 
         <Section title="Business Problem">
-          <p className="text-sm text-zinc-400 leading-relaxed">{detail.businessProblem}</p>
+          <p className="text-[15px] text-ink-soft leading-relaxed">{detail.businessProblem}</p>
         </Section>
 
         <Section title="Solution">
-          <p className="text-sm text-zinc-400 leading-relaxed mb-4">{detail.solution}</p>
-          <div className="text-xs text-zinc-500 uppercase tracking-wide mb-2">Example questions</div>
+          <p className="text-[15px] text-ink-soft leading-relaxed mb-4">{detail.solution}</p>
+          <div className="eyebrow mb-3">Example questions</div>
           <BulletList items={detail.exampleQuestions} />
         </Section>
 
@@ -120,7 +120,7 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {detail.techStack.map((group) => (
               <div key={group.category}>
-                <div className="text-xs text-zinc-500 uppercase tracking-wide mb-2">{group.category}</div>
+                <div className="eyebrow mb-3">{group.category}</div>
                 <TagGroup items={group.items} />
               </div>
             ))}

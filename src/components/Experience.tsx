@@ -1,50 +1,56 @@
-import React from 'react';
-import { Calendar, MapPin } from 'lucide-react';
 import { experience } from '../data';
 import Reveal from './Reveal';
+import SectionHeader from './SectionHeader';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 px-6 border-t border-white/5 bg-white/[0.015]">
-      <div className="max-w-4xl mx-auto">
-        <Reveal>
-          <h2 className="text-3xl font-semibold text-zinc-50 mb-2">Experience</h2>
-          <p className="text-zinc-500 mb-16">15+ years across AI/ML, backend, and e-commerce platforms.</p>
-        </Reveal>
-        <div className="relative pl-8 border-l border-white/10 space-y-14">
+    <section id="experience" className="py-28 px-6 border-t border-line bg-surface">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeader
+          index="02"
+          label="Experience"
+          title="Where I've built things."
+          intro="15+ years across AI/ML, backend platforms, and e-commerce — from IC to engineering leadership."
+        />
+        <div className="mt-16 border-t border-line">
           {experience.map((entry, i) => (
-            <Reveal key={entry.company} delay={i * 60} className="relative">
-              <span className="absolute -left-[35px] top-1.5 w-3 h-3 rounded-full bg-indigo-500 ring-4 ring-[#0a0a0f]" />
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
-                <h3 className="text-lg font-medium text-zinc-50">{entry.role}</h3>
-                <div className="flex items-center gap-1 text-xs text-zinc-500 shrink-0">
-                  <Calendar className="w-3.5 h-3.5" /> {entry.period}
+            <Reveal key={entry.company + entry.period} delay={Math.min(i, 3) * 60}>
+              <article className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-10 border-b border-line group">
+                <div className="md:col-span-3">
+                  <div className="font-mono text-xs text-plum">{entry.period}</div>
+                  <div className="mt-2 text-xs text-ink-muted leading-relaxed">{entry.location}</div>
                 </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-400 mb-4">
-                <span className="text-indigo-400 font-medium">{entry.company}</span>
-                <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5" /> {entry.location}
-                </span>
-              </div>
-              <ul className="space-y-2 mb-4">
-                {entry.highlights.map((point) => (
-                  <li key={point} className="text-sm text-zinc-400 leading-relaxed flex gap-2">
-                    <span className="mt-1.5 block w-1 h-1 rounded-full bg-indigo-500 shrink-0" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              <div className="flex flex-wrap gap-2">
-                {entry.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs text-zinc-400 bg-white/5 border border-white/5 rounded-full px-2.5 py-1"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+                <div className="md:col-span-9">
+                  <h3 className="font-serif text-2xl sm:text-[1.75rem] text-ink leading-tight">{entry.role}</h3>
+                  <div className="mt-1.5 text-ink-soft">{entry.company}</div>
+                  <ul className="mt-6 space-y-3">
+                    {entry.highlights.map((point) => {
+                      const m = point.match(/^([^:]{2,40}):\s(.*)$/);
+                      return (
+                        <li key={point} className="flex gap-4 text-[15px] text-ink-soft leading-relaxed">
+                          <span className="mt-[0.7em] h-px w-4 shrink-0 bg-plum/60" />
+                          <span>
+                            {m ? (
+                              <>
+                                <span className="text-ink font-medium">{m[1]}:</span> {m[2]}
+                              </>
+                            ) : (
+                              point
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {entry.tags.map((tag) => (
+                      <span key={tag} className="chip">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
             </Reveal>
           ))}
         </div>

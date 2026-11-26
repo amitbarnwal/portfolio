@@ -1,85 +1,86 @@
-import React from 'react';
-import { ArrowDown, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
+import { experience } from '../data';
 
 const stats: [string, string][] = [
-  ['15+', 'Years of Experience'],
-  ['20+', 'Projects Delivered'],
-  ['15+', 'Engineers Managed'],
+  ['15+', 'Years engineering'],
+  ['20+', 'Projects delivered'],
+  ['15+', 'Engineers managed'],
 ];
 
 export default function Hero() {
+  const current = experience[0];
+
   return (
-    <section id="top" className="relative pt-40 pb-24 px-6 overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            'radial-gradient(600px circle at 20% 20%, rgba(99,102,241,0.15), transparent 60%), radial-gradient(500px circle at 80% 0%, rgba(56,189,248,0.1), transparent 60%)',
-        }}
-      />
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
-        <div className="lg:col-span-3">
+    <section id="top" className="relative pt-32 sm:pt-40 pb-20 px-6">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-end">
+        <div className="lg:col-span-7">
           <Reveal>
-            <span className="inline-flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-3 py-1 mb-6">
-              Staff Software Engineer / Architect — AI/ML & Full Stack
-            </span>
+            <div className="flex items-center gap-3 mb-10">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-plum/50 animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-plum" />
+              </span>
+              <span className="eyebrow">Open to staff &amp; architect roles · New Delhi / Remote</span>
+            </div>
           </Reveal>
           <Reveal delay={80}>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-zinc-50 mb-6">
-              Amit Barnwal
+            <h1 className="font-serif serif-tight font-light tracking-tight text-ink text-[3.25rem] leading-[0.98] sm:text-7xl lg:text-[5.5rem]">
+              I build AI systems
+              <br />
+              that <em className="italic text-plum font-normal">actually ship.</em>
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="text-lg text-zinc-400 leading-relaxed max-w-xl mb-10">
-              Technology leader with 15+ years building scalable backend systems and AI/ML pipelines. I
-              specialize in <span className="text-zinc-200">Agentic AI</span>,{' '}
-              <span className="text-zinc-200">LLMs</span>, <span className="text-zinc-200">RAG</span>, and{' '}
-              <span className="text-zinc-200">LangChain</span> — architecting enterprise solutions and leading
-              cross-functional engineering teams.
+            <p className="mt-8 text-lg text-ink-soft leading-relaxed max-w-xl">
+              Staff Software Engineer &amp; Architect with 15+ years across backend platforms and AI/ML —
+              from agentic LLM workflows and RAG to computer-vision MLOps on Azure Databricks.
             </p>
           </Reveal>
           <Reveal delay={240}>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
-                href="#contact"
-                className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium px-6 py-3 rounded-full transition-colors"
+                href="#projects"
+                className="inline-flex items-center gap-2 bg-ink text-paper text-sm px-6 py-3 rounded-full hover:bg-plum transition-colors"
               >
-                <Mail className="w-4 h-4" /> Get in touch
+                See selected work <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
                 href="#experience"
-                className="inline-flex items-center gap-2 border border-white/10 hover:border-white/25 text-zinc-300 text-sm font-medium px-6 py-3 rounded-full transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-ink border-b border-ink/30 hover:border-plum hover:text-plum pb-0.5 transition-colors"
               >
-                View experience <ArrowDown className="w-4 h-4" />
+                Experience <ArrowDown className="w-3.5 h-3.5" />
               </a>
-            </div>
-          </Reveal>
-          <Reveal delay={320}>
-            <div className="flex flex-wrap gap-10 mt-16">
-              {stats.map(([value, label]) => (
-                <div key={label}>
-                  <div className="text-3xl font-semibold text-zinc-50">{value}</div>
-                  <div className="text-sm text-zinc-500">{label}</div>
-                </div>
-              ))}
             </div>
           </Reveal>
         </div>
 
-        <Reveal delay={200} className="lg:col-span-2">
-          <div className="relative mx-auto w-64 h-64 sm:w-80 sm:h-80">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-500/30 to-sky-400/20 blur-2xl" />
-            <div className="relative w-full h-full rounded-full border border-white/10 overflow-hidden">
-              <img
-                src="/profile.jpg"
-                alt="Amit Barnwal"
-                className="w-full h-full object-cover"
-              />
+        <Reveal delay={200} className="lg:col-span-5">
+          <figure className="relative max-w-sm mx-auto lg:ml-auto">
+            <div className="absolute -inset-3 border border-line rounded-[2rem] -rotate-2" />
+            <div className="relative overflow-hidden rounded-[1.75rem] bg-surface aspect-[4/5]">
+              <img src="/profile.jpg" alt="Amit Barnwal" className="w-full h-full object-cover object-top" />
             </div>
-          </div>
+            <figcaption className="absolute -bottom-5 -left-4 sm:-left-8 bg-surface border border-line rounded-2xl px-4 py-3 shadow-[0_12px_30px_-12px_rgba(28,26,23,0.25)]">
+              <div className="eyebrow mb-1">Currently</div>
+              <div className="text-sm text-ink">
+                {current.role} · <span className="text-plum">{current.company.split(' · ')[0].replace(', Inc.', '')}</span>
+              </div>
+            </figcaption>
+          </figure>
         </Reveal>
       </div>
+
+      <Reveal delay={320}>
+        <div className="max-w-6xl mx-auto mt-24 grid grid-cols-3 border-t border-line">
+          {stats.map(([value, label], i) => (
+            <div key={label} className={`pt-6 ${i > 0 ? 'pl-6 border-l border-line' : ''}`}>
+              <div className="font-serif text-4xl sm:text-5xl font-light text-ink">{value}</div>
+              <div className="eyebrow mt-2">{label}</div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }
